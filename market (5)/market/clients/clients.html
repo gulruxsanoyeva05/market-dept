@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+
+</head>
+<body>
+   <div class="bg-blue-800 flex  w-full  h-[600px] p-2 gap-2">
+              <div class="bg-yellow-50 border-2 rounded-2xl w-[300px] h-[550px]">
+                  <div class="w-[200px] rounded-full  my-4 mx-16 ">
+                      <img  src="../Premium Vector _ Supermarket logo.jpeg" alt="">
+                  </div>
+                  <div id="menuAdmins"  onclick="navigateAdmin()" class="  bg-green-400 w-[200px] h-[50px] my-6 mx-16 p-4    flex gap-2 items-center rounded-xl cursor-pointer">
+                      <i  class="fa-solid fa-user"></i>
+                      <button class="text-xl font-bold cursor-pointer">Adminlar</button>
+                  </div>
+                  <div id="menuClients" onclick="navigateClients()" class=" bg-green-400 w-[200px] h-[50px] my-6 mx-16 p-4   flex gap-2 items-center rounded-xl cursor-pointer">
+                      <i class="fa-solid fa-users"></i>
+                      <button  class="text-xl font-bold cursor-pointer">Clientlar</button>
+                  </div>
+                  <div id="menuDebts" onclick="navigateDepts()"  class=" bg-green-400  w-[200px] h-[50px] my-6 mx-16 p-4   flex gap-2 items-center rounded-xl cursor-pointer">
+                      <i class="fa-solid fa-money-bill-transfer"></i>
+                  <button class="text-xl font-bold cursor-pointer">Qarzlar</button>
+                  </div>
+                  <div id="menuPayments" onclick="navigatePayments()" class=" bg-green-400  w-[200px] h-[50px] my-6 mx-16 p-4   flex gap-2 items-center rounded-xl cursor-pointer">
+                      <i class="fa-solid fa-hand-holding-dollar"></i>
+                      <button  class="text-xl font-bold cursor-pointer">To'lovlar tarixi</button>
+                  </div>
+                  
+              </div>
+                    
+                <!-- header -->
+              <div class="bg-blue-800 rounded-xl ">
+                  <div class="flex justify-between px-4 items-center gap-4 ">
+                      <h1 class="m-4 font-bold text-4xl  text-white bg-blue-800">Clientlar </h1>
+                        <input class="border-1 rounded-2xl w-full p-2 text-white"  id="searchClient" type="search" placeholder="search...">
+                    <button id="addClientBtn" command="show-modal" commandfor="dialog" class="rounded-md bg-green-400 font-bold hover:bg-green-700  text-gray-900 h-[50px] ">Client qo'shish</button>
+                  </div>
+
+<!-- klient qo'shish -->
+            
+                <div  id="dialog" class="fixed inset-0 hidden items-center justify-center bg-black/50 z-50 ">
+                      <div class="bg-white w-full max-w-md rounded-2xl shadow-xl p-6 relative top-[100px] left-[500px]">
+                        <div ><input class="border-1 text-black bg-orange-100 rounded-xl p-2 my-2 w-full" id="clientName" type="text" placeholder="Name"></div>
+                        <div> <input class="border-1 text-black bg-orange-100 rounded-xl p-2 my-2 w-full"  id="clientPhone" type="tel" placeholder="phone"></div>
+                          
+                          <div><input class="border-1 text-black bg-orange-100 rounded-xl p-2 my-2 w-full"  id="clientDept" type="number" placeholder="dept"></div>
+                          <div> <input class="border-1 text-black bg-orange-100 rounded-xl p-2 my-2 w-full"   id="clientPayment" type="number" placeholder="payment"></div>
+                          <button type="button" id="closeModal" class=" px-4 py-2 rounded bg-red-500 hover:bg-red-800 text-white my-2">Cancel</button>
+                          <button onclick="handleSaveClient()"  type="button" class="px-4 py-2 rounded bg-green-500 hover:bg-green-800 text-white font-semibold">Save</button>
+                    </div>
+                  </div>
+ 
+
+<!-- klientlar jadvali -->
+
+            <div class="bg-blue-800 rounded-xl ">
+            
+          <div class="bg-yellow-50 rounded-xl max-h-[500px] overflow-auto">
+          <table  class=" border-collapse border border-gray-300 min-w-[800px]">
+                      <thead class="bg-blue-100 sticky top-0">
+                              <tr>
+                                  <th class="border-2 p-2 text-blue-800">№</th>
+                                  <th class="border-2 p-2 text-blue-800">id</th>
+                                  <th class="border-2 p-2 text-blue-800">Name</th>
+                                  <th class="border-2 p-2 text-blue-800">Phone</th>
+                                  <th class="border-2 p-2 text-blue-800">CreatedAt</th>
+                                <th class="border-2 p-2 text-blue-800">lastChangedAt</th>
+                                <th class="border-2 border-green-900 p-2 text-blue-800"></th>
+                                
+                              </tr>
+                          </thead>
+                          <tbody id="client" >
+                              
+                          </tbody>
+                      </table>
+                  </div>
+              </div>
+            </div>
+          
+
+<!-- qarz berish -->
+            <div  id="modalDept" class="fixed inset-0 hidden items-center justify-center bg-black/50 z-50 ">
+              <div class="bg-white w-full max-w-md rounded-2xl shadow-xl p-6 relative top-[100px] left-[500px]">
+                    
+                      <h1 id="clientDeptName">client nomi</h1>
+                      <div ><input class="border-1 text-black bg-orange-100 rounded-xl p-2 my-2 w-full" id="clientAmount" type="number" placeholder="Amount"></div>
+                      <div> <input class="border-1 text-black bg-orange-100 rounded-xl p-2 my-2 w-full"  id="clientDescription" type="text" placeholder="Description"></div>
+                        
+                      <div class=" p-2 ml-48">
+                        <button type="button" onclick="hideModalDept()" class=" px-4 py-2 rounded bg-red-500 hover:bg-red-800 text-white my-2">Bekor qilish</button>
+                          <button type="button" onclick="handleSaveDept()" class="px-4 py-2 rounded bg-green-500 hover:bg-green-800 text-white font-semibold">Saqlash</button> 
+                    </div>
+              
+                </div>
+              </div>
+
+              <!-- qarz olish -->
+              
+            <div  id="modalPayment" class="fixed inset-0 hidden items-center justify-center bg-black/50 z-50 ">
+              <div class="bg-white w-full max-w-md rounded-2xl shadow-xl p-6 relative top-[100px] left-[500px]">
+                    
+                      <h1 id="clientPaymentName">client nomi</h1>
+                      <div ><input class="border-1 text-black bg-orange-100 rounded-xl p-2 my-2 w-full" id="paymentAmount" type="number" placeholder="Amount"></div>
+                      <div> <input class="border-1 text-black bg-orange-100 rounded-xl p-2 my-2 w-full"  id="paymentDescription" type="text" placeholder="Description"></div>
+                        
+                      <div class=" p-2 ml-48">
+                        <button type="button" onclick="hideModalPayment()" class=" px-4 py-2 rounded bg-red-500 hover:bg-red-800 text-white my-2">Bekor qilish</button>
+                          <button type="button" onclick="handleSavePayment()" class="px-4 py-2 rounded bg-green-500 hover:bg-green-800 text-white font-semibold">Saqlash</button> 
+                    </div>
+              
+                </div>
+              </div>
+</div>
+   <script src="../app.js"></script>
+   <script src="./clients.js"></script>
+</body>
+</html>

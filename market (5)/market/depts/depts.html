@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+</head>
+<body>
+   <div class="bg-blue-800 flex  w-full  h-[600px] p-2 gap-2">
+
+    <div class="bg-yellow-50 border-2 rounded-2xl w-[300px] h-[550px]">
+        <div class="w-[200px] rounded-full  my-4 mx-16 ">
+            <img  src="../Premium Vector _ Supermarket logo.jpeg" alt="">
+        </div>
+        <div id="menuAdmins"  onclick="navigateAdmin()" class=" bg-green-400 w-[200px] h-[50px] my-6 mx-16 p-4   flex gap-2 items-center rounded-xl cursor-pointer">
+            <i  class="fa-solid fa-user"></i>
+            <button class="text-xl font-bold cursor-pointer">Adminlar</button>
+        </div>
+        <div id="menuClients" onclick="navigateClients()" class=" bg-green-400 w-[200px] h-[50px] my-6 mx-16 p-4   flex gap-2 items-center rounded-xl cursor-pointer">
+            <i class="fa-solid fa-users"></i>
+            <button  class="text-xl font-bold cursor-pointer">Clientlar</button>
+        </div>
+        <div id="menuDebts" onclick="navigateDepts()"  class=" bg-green-400  w-[200px] h-[50px] my-6 mx-16 p-4   flex gap-2 items-center rounded-xl cursor-pointer">
+            <i class="fa-solid fa-money-bill-transfer"></i>
+        <button class="text-xl font-bold cursor-pointer">Qarzlar</button>
+        </div>
+        <div id="menuPayments" onclick="navigatePayments()" class=" bg-green-400  w-[200px] h-[50px] my-6 mx-16 p-4   flex gap-2 items-center rounded-xl cursor-pointer">
+            <i class="fa-solid fa-hand-holding-dollar"></i>
+            <button  class="text-xl font-bold cursor-pointer">To'lovlar tarixi</button>
+        </div>
+        
+    </div>
+          
+    <div class="bg-blue-800 rounded-xl ">
+        <h1 class="m-4 font-bold text-4xl  text-white bg-blue-800">Qarzlar</h1>
+   <div class="bg-yellow-50 rounded-xl max-h-[500px] overflow-auto">
+    <table  class=" border-collapse border border-gray-300min-w-[800px]">
+                <thead class="bg-blue-100 sticky top-0">
+                    <tr>
+                        <th class="border-2 p-2 text-blue-800">id</th>
+                        <th class="border-2 p-2 text-blue-800">amount</th>
+                      
+                        <th class="border-2 p-2 text-blue-800">description</th>
+                       <th class="border-2 p-2 text-blue-800">soldo</th>
+                       <th class="border-2 p-2 text-blue-800"> status</th>
+                       <th class="border-2 p-2 text-blue-800"> updatedAt</th>
+                    </tr>
+                </thead>
+                <tbody id="depts" >
+                    
+                </tbody>
+            </table>
+        </div>
+    </div>
+   </div>
+   <script src="../app.js"></script>
+   <script src="./depts.js"></script>
+</body>
+</html>
